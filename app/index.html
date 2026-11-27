@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Budget: the month's money, on one page</title>
+<meta name="description" content="Hearth Budget keeps a household month in view: income, spending by category, recurring bills, and a daily spending allowance that recalculates every day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232e6b4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23fffdf7' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">
+        <span class="brand-name">Hearth Budget</span>
+        <span class="brand-note">The month's money, on one page</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="#/" data-nav="dashboard">Month</a>
+      <a href="#/transactions" data-nav="transactions">Transactions</a>
+      <a href="#/bills" data-nav="bills">Bills</a>
+      <a href="#/categories" data-nav="categories">Categories</a>
+      <a href="#/plan" data-nav="plan">Plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" aria-live="polite">
+  <p class="loading">Loading the month's figures.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Hearth Budget keeps every figure on this device. Nothing leaves the browser, and the sample month can be reset at any time from the Plan page.</p>
+    <p><a href="#/plan">How the daily allowance works</a></p>
+  </div>
+</footer>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

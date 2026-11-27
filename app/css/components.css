@@ -1,0 +1,318 @@
+/* Components layer: summary cards, bars, tables, forms and buttons.
+   One accent colour (terracotta) marks spending; green marks income and
+   paid states. Bars are plain divs so the charts need no library. */
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.page-head p { margin: 0; color: var(--ink-soft); }
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-nav strong {
+  min-width: 150px;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+}
+
+/* Summary cards: four across on desktop, two across on a small tablet,
+   one column on a phone. The allowance card is the focal point. */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.summary-card .label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.summary-card .amount {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.summary-card .sub { font-size: 0.88rem; color: var(--ink-soft); margin-top: 4px; }
+
+.summary-card.allowance {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--card);
+}
+
+.summary-card.allowance .label,
+.summary-card.allowance .sub { color: #cfe3d6; }
+
+.summary-card .amount.out { color: var(--terra); }
+.summary-card.allowance .amount { color: var(--card); }
+
+/* Two-column section layout: main content left, side notes right. */
+.sections {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel > h2 { margin-bottom: 4px; }
+.panel .panel-note { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 14px; }
+
+/* Category bars: label row above a track, spent fill in green,
+   over-budget fill in terracotta. */
+.bar-row { margin-bottom: 14px; }
+.bar-row:last-child { margin-bottom: 0; }
+
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+  margin-bottom: 5px;
+}
+
+.bar-head .bar-name { font-weight: 600; }
+.bar-head .bar-figures { color: var(--ink-soft); white-space: nowrap; }
+.bar-head .bar-figures strong { color: var(--ink); }
+
+.bar-track {
+  height: 10px;
+  background: #ece5d3;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 5px;
+}
+
+.bar-fill.over { background: var(--terra); }
+
+.bar-foot {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.bar-foot .over-text { color: var(--terra); font-weight: 700; }
+
+/* Tables: transactions and bills. Rows stay readable on a phone
+   because the table scrolls inside its panel instead of overflowing. */
+.table-scroll { overflow-x: auto; }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+table.data th,
+table.data td {
+  text-align: left;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+table.data th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+table.data td.num,
+table.data th.num { text-align: right; white-space: nowrap; }
+
+table.data tr:last-child td { border-bottom: 0; }
+
+td .tx-note { display: block; font-size: 0.85rem; color: var(--ink-soft); }
+
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+
+.tag.out { background: var(--terra-soft); color: var(--terra); }
+.tag.paid { background: var(--green-soft); color: var(--green-deep); }
+.tag.due { background: #f3e8c8; color: #7a5c10; }
+
+/* Forms: labels above fields, generous tap targets, inline errors. */
+form .field { margin-bottom: 14px; }
+
+form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 5px;
+}
+
+form input,
+form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #b9ad93;
+  border-radius: var(--radius-small);
+  background: #fff;
+}
+
+form input:focus,
+form select:focus {
+  border-color: var(--green);
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-error {
+  color: var(--terra);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.form-ok {
+  color: var(--green-deep);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+button { min-height: 44px; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-small);
+  background: var(--green);
+  color: var(--card);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn:hover { background: var(--green-deep); color: var(--card); }
+
+.btn.secondary {
+  background: var(--card);
+  color: var(--green);
+}
+
+.btn.secondary:hover { background: var(--green-soft); }
+
+.btn.danger {
+  background: var(--card);
+  border-color: var(--terra);
+  color: var(--terra);
+}
+
+.btn.danger:hover { background: var(--terra-soft); }
+
+.btn.small { padding: 6px 12px; min-height: 36px; font-size: 0.88rem; }
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  min-height: 32px;
+  color: var(--terra);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Filters row on the transactions page. */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.filters .field { margin-bottom: 0; }
+.filters label { font-size: 0.85rem; }
+.filters input,
+.filters select { min-width: 150px; }
+
+.empty-state {
+  padding: 28px 10px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.empty-state p { margin-bottom: 12px; }
+
+.bill-due { font-weight: 700; }
+.bill-paid-note { color: var(--ink-soft); font-size: 0.88rem; }
+
+.guide p { max-width: 62ch; }
+.guide h3 { margin-top: 18px; }
+
+.plan-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.plan-total:first-of-type { border-top: 0; }
+
+@media (max-width: 900px) {
+  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .sections { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .summary-card .amount { font-size: 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .month-nav strong { min-width: 120px; }
+}
